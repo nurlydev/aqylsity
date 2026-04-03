@@ -1,16 +1,124 @@
-# React + Vite
+# AqylCity — Smart City Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Единая платформа управления городом для акимата г. Алматы**  
+> Хакатон Smart City · 2026 · Алматы, Казахстан
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## О проекте
 
-## React Compiler
+**AqylCity** решает проблему информационной слепоты акимата — данные о городских проблемах поступают из разных каналов, но нигде не сведены воедино. Чиновники не видят полной картины и принимают решения вслепую.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Платформа агрегирует обращения граждан из всех каналов в одном окне и с помощью AI-ассистента **AQYL** автоматически анализирует ситуацию и выдаёт конкретные рекомендации.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Возможности
+
+### Дашборд
+- Живые KPI: всего жалоб, критичных, просроченных, решённых
+- Живая лента новых обращений в реальном времени
+- Срочные сигналы — что требует внимания прямо сейчас
+
+### Карта жалоб
+- Интерактивная карта Алматы (Leaflet + CartoDB)
+- Все жалобы как точки — красные срочные, жёлтые средние, зелёные низкие
+- Фильтры по категории прямо на карте
+- Popup с деталями при клике на точку
+
+### Жалобы
+- Таблица всех активных обращений с фильтрами по категории и источнику
+- Сортировка по любому столбцу
+- Клик на строку — детальная карточка жалобы со статус-таймлайном
+
+### AI-ассистент AQYL
+- Автоматический анализ всей базы жалоб
+- Чат: "Что срочно?", "Топ-3 района", "Проблемы ЖКХ"
+- Работает на Claude Haiku (Anthropic)
+
+### Другие разделы
+- **Жители** — каналы обращений, активность по времени суток
+- **Районы** — сравнение всех 8 районов по нагрузке и критичности
+- **Безопасность** — зоны риска, инфраструктура, фильтруемая таблица инцидентов
+
+---
+
+## Источники данных
+
+| Канал | Доля |
+|-------|------|
+| Мобильное приложение | 42% |
+| e-Otinish (веб-портал) | 31% |
+| Горячая линия 109 | 18% |
+| Email | 9% |
+
+> Сейчас платформа работает на mock-данных (300 жалоб, 8 районов Алматы).  
+> Для подключения реального API достаточно заменить один файл — `src/data/complaints.js`.
+
+---
+
+## Стек
+
+| Технология | Назначение |
+|------------|------------|
+| React 18 + Vite | Фронтенд |
+| Tailwind CSS v4 | Стилизация |
+| Recharts | Графики и аналитика |
+| React-Leaflet | Интерактивная карта |
+| Claude Haiku 4.5 | AI-аналитика (AQYL) |
+
+---
+
+## Запуск
+
+```bash
+# 1. Клонировать
+git clone https://github.com/your-username/aqylcity.git
+cd aqylcity
+
+# 2. Установить зависимости
+npm install
+
+# 3. Создать .env
+cp .env.example .env
+# Вставить Anthropic API ключ
+
+# 4. Запустить
+npm run dev
+```
+
+Открыть: `http://localhost:5173`
+
+**Логин:** `admin` · **Пароль:** `aqyl2026`
+
+---
+
+## Структура
+
+```
+src/
+├── components/
+│   ├── AiReport.jsx        # AI отчёт
+│   ├── CityMap.jsx         # Карта
+│   ├── ComplaintsChart.jsx # Графики
+│   ├── DistrictsTable.jsx  # Районы
+│   └── KpiCard.jsx         # KPI карточки
+├── data/
+│   └── complaints.js       # Mock данные (300 жалоб)
+├── App.jsx                 # Все страницы
+└── index.css               # Стили + темы
+```
+
+---
+
+## Переменные окружения
+
+```env
+VITE_ANTHROPIC_API_KEY=your_api_key_here
+```
+
+Получить ключ: [console.anthropic.com](https://console.anthropic.com)
+
+---
+
+*AqylCity — от казахского "aqyl" (ақыл) — разум, интеллект.*

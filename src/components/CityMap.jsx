@@ -53,7 +53,7 @@ export default function CityMap() {
             <div>
               <h3 style={{ color: "var(--text-primary)", fontWeight: 700, fontSize: 15 }}>Карта жалоб</h3>
               <p style={{ color: "var(--text-muted)", fontSize: 12, marginTop: 2 }}>
-                г. Алматы · {filtered.length} точек
+                г. Талдыкорган · {filtered.length} точек
               </p>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function CityMap() {
       </div>
 
       <div style={{ position: "relative" }}>
-        <MapContainer center={[43.2565, 76.9285]} zoom={12}
+        <MapContainer center={[45.0156, 78.3741]} zoom={13}
           style={{ height: 460, width: "100%" }} zoomControl={true}>
           <TileLayer url={tileUrl}
             attribution="&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> &copy; <a href='https://carto.com/attributions'>CARTO</a>" />

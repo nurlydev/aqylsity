@@ -13,138 +13,9 @@ import {
   Users, Building2, Sun, Moon, Phone, Mail, Eye,
   ShieldCheck, ShieldAlert, Lightbulb, Lock, Camera, Siren,
   UserCheck, UserX, Megaphone, Star, Hash, Percent,
-  ArrowRight, MapPin, Filter, EyeOff, LogOut,
+  ArrowRight, MapPin, Filter, EyeOff,
   SendHorizontal, Bot, User, Radio,
 } from "lucide-react";
-
-// ── Login Page ────────────────────────────────────────────────────────────────
-function LoginPage({ onLogin }) {
-  const [login,    setLogin]    = useState("");
-  const [password, setPassword] = useState("");
-  const [showPwd,  setShowPwd]  = useState(false);
-  const [error,    setError]    = useState("");
-  const [loading,  setLoading]  = useState(false);
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    setError("");
-    if (login === "admin" && password === "aqyl2026") {
-      setLoading(true);
-      setTimeout(() => onLogin(), 800);
-    } else {
-      setError("Неверный логин или пароль");
-    }
-  }
-
-  return (
-    <div style={{
-      minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center",
-      background: "var(--bg-main)",
-      backgroundImage: "radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,0.12) 0%, transparent 70%)",
-    }}>
-      <div style={{ width: "100%", maxWidth: 400, padding: "0 24px" }}>
-        {/* Logo */}
-        <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <div style={{
-            width: 56, height: 56, borderRadius: "50%",
-            background: "linear-gradient(135deg, #3b82f6, #6366f1)",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            margin: "0 auto 16px", boxShadow: "0 8px 32px rgba(99,102,241,0.35)",
-          }}>
-            <BarChart2 size={24} color="#fff" />
-          </div>
-          <div style={{ color: "var(--text-primary)", fontWeight: 800, fontSize: 22, letterSpacing: "-0.03em" }}>AqylCity</div>
-          <div style={{ color: "var(--text-muted)", fontSize: 13, marginTop: 4 }}>Платформа управления городом · Алматы</div>
-        </div>
-
-        {/* Card */}
-        <div style={{
-          background: "var(--bg-card)", border: "1px solid var(--border-medium)",
-          borderRadius: 18, padding: "32px 28px",
-          boxShadow: "0 16px 48px rgba(0,0,0,0.18)",
-        }}>
-          <h2 style={{ color: "var(--text-primary)", fontWeight: 700, fontSize: 18, marginBottom: 6 }}>Вход в систему</h2>
-          <p style={{ color: "var(--text-muted)", fontSize: 13, marginBottom: 28 }}>Введите ваши учётные данные</p>
-
-          <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {/* Login field */}
-            <div>
-              <label style={{ color: "var(--text-secondary)", fontSize: 12, fontWeight: 600, display: "block", marginBottom: 6 }}>Логин</label>
-              <input
-                type="text" value={login} onChange={e => { setLogin(e.target.value); setError(""); }}
-                placeholder="Введите логин" autoComplete="username" autoFocus
-                style={{
-                  width: "100%", padding: "11px 14px", borderRadius: 10,
-                  border: `1px solid ${error ? "var(--red)" : "var(--border-medium)"}`,
-                  background: "var(--bg-elevated)", color: "var(--text-primary)",
-                  fontSize: 14, fontFamily: "Inter, sans-serif", outline: "none",
-                  boxSizing: "border-box", transition: "border-color 0.15s",
-                }}
-                onFocus={e => e.target.style.borderColor = "var(--blue)"}
-                onBlur={e => e.target.style.borderColor = error ? "var(--red)" : "var(--border-medium)"}
-              />
-            </div>
-
-            {/* Password field */}
-            <div>
-              <label style={{ color: "var(--text-secondary)", fontSize: 12, fontWeight: 600, display: "block", marginBottom: 6 }}>Пароль</label>
-              <div style={{ position: "relative" }}>
-                <input
-                  type={showPwd ? "text" : "password"} value={password}
-                  onChange={e => { setPassword(e.target.value); setError(""); }}
-                  placeholder="Введите пароль" autoComplete="current-password"
-                  style={{
-                    width: "100%", padding: "11px 44px 11px 14px", borderRadius: 10,
-                    border: `1px solid ${error ? "var(--red)" : "var(--border-medium)"}`,
-                    background: "var(--bg-elevated)", color: "var(--text-primary)",
-                    fontSize: 14, fontFamily: "Inter, sans-serif", outline: "none",
-                    boxSizing: "border-box", transition: "border-color 0.15s",
-                  }}
-                  onFocus={e => e.target.style.borderColor = "var(--blue)"}
-                  onBlur={e => e.target.style.borderColor = error ? "var(--red)" : "var(--border-medium)"}
-                />
-                <button type="button" onClick={() => setShowPwd(v => !v)} style={{
-                  position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)",
-                  background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)", padding: 0,
-                }}>
-                  {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
-            </div>
-
-            {/* Error */}
-            {error && (
-              <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", borderRadius: 8, background: "var(--red-bg)", border: "1px solid var(--red-border)" }}>
-                <AlertTriangle size={14} color="var(--red)" />
-                <span style={{ color: "var(--red)", fontSize: 13 }}>{error}</span>
-              </div>
-            )}
-
-            {/* Submit */}
-            <button type="submit" disabled={loading} style={{
-              marginTop: 4, padding: "13px", borderRadius: 10, border: "none",
-              background: loading ? "var(--border)" : "linear-gradient(135deg, #3b82f6, #6366f1)",
-              color: "#fff", fontSize: 14, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer",
-              fontFamily: "Inter, sans-serif", transition: "opacity 0.15s",
-              display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-            }}>
-              {loading ? (
-                <>
-                  <span style={{ width: 16, height: 16, border: "2px solid rgba(255,255,255,0.4)", borderTopColor: "#fff", borderRadius: "50%", display: "inline-block", animation: "spin 0.7s linear infinite" }} />
-                  Вход...
-                </>
-              ) : "Войти"}
-            </button>
-          </form>
-        </div>
-
-        <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: 11, marginTop: 20 }}>
-          AqylCity · Акимат г. Алматы · 2026
-        </p>
-      </div>
-    </div>
-  );
-}
 
 function getStats() {
   const total    = complaints.length;
@@ -829,7 +700,7 @@ function PageDistricts() {
 
   return (
     <div className="fade-in" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-      <SectionTitle title="Районы" subtitle="Детальная аналитика по каждому району г. Алматы" />
+      <SectionTitle title="Районы" subtitle="Детальная аналитика по каждому микрорайону г. Талдыкорган" />
 
       {/* KPIs */}
       <div className="grid-4">
@@ -1235,7 +1106,7 @@ function SearchModal({ onClose, onNavigate }) {
 
         {query.trim().length <= 1 && (
           <div style={{ padding: "20px", display: "flex", gap: 8, flexWrap: "wrap" }}>
-            {["ЖКХ", "Дороги", "Мусор", "Алмалинский", "просрочена", "Безопасность"].map((hint) => (
+            {["ЖКХ", "Дороги", "Мусор", "Центральный", "просрочена", "Безопасность"].map((hint) => (
               <button key={hint} onClick={() => setQuery(hint)} style={{
                 padding: "6px 12px", borderRadius: 8, border: "1px solid var(--border)",
                 background: "var(--badge-bg)", color: "var(--text-secondary)",
@@ -1336,7 +1207,7 @@ function buildChatContext() {
   const topDist  = Object.entries(byDist).sort((a,b) => b[1]-a[1]).slice(0,3).map(([d,n]) => `${d}(${n})`).join(", ");
   const byCat    = {};
   complaints.forEach(c => { byCat[c.category] = (byCat[c.category] || 0) + 1; });
-  return `Ты AQYL — AI-аналитик системы AqylCity для акимата г. Алматы. Отвечай кратко, по делу, на русском.
+  return `Ты AQYL — AI-аналитик системы AqylCity для акимата г. Талдыкорган. Отвечай кратко, по делу, на русском.
 Данные города сегодня: всего жалоб ${total}, критичных ${high}, просрочено ${overdue}.
 Топ-3 района по жалобам: ${topDist}.
 По категориям: ${Object.entries(byCat).map(([k,v])=>`${k}—${v}`).join(", ")}.
@@ -1505,7 +1376,7 @@ function AqylModal({ onClose }) {
 // ── Onboarding Modal ──────────────────────────────────────────────────────────
 const ONBOARDING_STEPS = [
   { icon: LayoutDashboard, color: "#3b82f6", title: "Обзор города", desc: "Главная страница показывает все ключевые показатели: сколько жалоб поступило, что критично и что решено." },
-  { icon: Map,             color: "#8b5cf6", title: "Карта жалоб",  desc: "Интерактивная карта Алматы — каждая точка это реальное обращение. Красные — срочные, нажмите чтобы увидеть детали." },
+  { icon: Map,             color: "#8b5cf6", title: "Карта жалоб",  desc: "Интерактивная карта Талдыкоргана — каждая точка это реальное обращение. Красные — срочные, нажмите чтобы увидеть детали." },
   { icon: Zap,             color: "#6366f1", title: "AQYL — ваш AI", desc: "Нажмите синюю кнопку AQYL внизу справа. AI прочитает все данные города и скажет что нужно сделать сегодня." },
 ];
 
@@ -1588,12 +1459,11 @@ function ExportToast({ onHide }) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function App() {
-  const [authed,     setAuthed]     = useState(() => sessionStorage.getItem("aqyl-auth") === "1");
   const [activePage, setActivePage] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [notifOpen,  setNotifOpen]  = useState(false);
   const [aqylOpen,   setAqylOpen]   = useState(false);
-  const [onboarding, setOnboarding] = useState(() => authed && !localStorage.getItem("aqyl-onboarded"));
+  const [onboarding, setOnboarding] = useState(() => !localStorage.getItem("aqyl-onboarded"));
   const [exportToast, setExportToast] = useState(false);
   const [theme, setTheme] = useState(() => {
     if (typeof window !== "undefined") return localStorage.getItem("smart-city-theme") || "dark";
@@ -1610,18 +1480,6 @@ export default function App() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
-
-  function handleLogin() {
-    sessionStorage.setItem("aqyl-auth", "1");
-    setAuthed(true);
-    if (!localStorage.getItem("aqyl-onboarded")) setOnboarding(true);
-  }
-  function handleLogout() {
-    sessionStorage.removeItem("aqyl-auth");
-    setAuthed(false);
-  }
-
-  if (!authed) return <LoginPage onLogin={handleLogin} />;
 
   const stats = getStats();
   const resolvedPct = Math.round((stats.resolved / stats.total) * 100);
@@ -1657,7 +1515,7 @@ export default function App() {
           <div className="sidebar-logo-icon"><BarChart2 size={18} color="#fff" /></div>
           <div>
             <div style={{ color: "var(--text-primary)", fontWeight: 900, fontSize: 16, letterSpacing: "-0.03em" }}>AqylCity</div>
-            <div style={{ color: "var(--text-muted)", fontSize: 11, marginTop: 2 }}>Алматы</div>
+            <div style={{ color: "var(--text-muted)", fontSize: 11, marginTop: 2 }}>Талдыкорган</div>
           </div>
         </div>
 
@@ -1694,19 +1552,7 @@ export default function App() {
               Нажмите кнопку <strong style={{ color: "var(--text-primary)" }}>AQYL</strong> справа внизу — AI уже подготовил что делать сегодня
             </p>
           </div>
-          <button onClick={handleLogout} style={{
-            width: "100%", padding: "10px 14px", borderRadius: 10,
-            border: "1px solid var(--border)", background: "transparent",
-            color: "var(--text-muted)", fontSize: 13, fontWeight: 500,
-            cursor: "pointer", display: "flex", alignItems: "center", gap: 8,
-            fontFamily: "Inter, sans-serif", transition: "background 0.15s, color 0.15s",
-          }}
-            onMouseEnter={e => { e.currentTarget.style.background = "var(--red-bg)"; e.currentTarget.style.color = "var(--red)"; e.currentTarget.style.borderColor = "var(--red-border)"; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "var(--text-muted)"; e.currentTarget.style.borderColor = "var(--border)"; }}
-          >
-            <LogOut size={15} />
-            Выйти
-          </button>
+
         </div>
       </aside>
 

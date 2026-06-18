@@ -1,14 +1,14 @@
-// Mock данные — 300 жалоб по г. Алматы (8 районов)
+// Mock данные — 300 жалоб по г. Талдыкорган (8 микрорайонов)
 
 const DISTRICTS = [
-  { name: "Алмалинский",   centerLat: 43.2565, centerLng: 76.9285 },
-  { name: "Бостандыкский", centerLat: 43.2190, centerLng: 76.8890 },
-  { name: "Медеуский",     centerLat: 43.2380, centerLng: 76.9450 },
-  { name: "Алатауский",    centerLat: 43.3120, centerLng: 76.8760 },
-  { name: "Турксибский",   centerLat: 43.3250, centerLng: 77.0120 },
-  { name: "Жетысуский",    centerLat: 43.2900, centerLng: 77.0400 },
-  { name: "Ауэзовский",    centerLat: 43.2450, centerLng: 76.8500 },
-  { name: "Наурызбайский", centerLat: 43.2050, centerLng: 76.8100 },
+  { name: "Центральный",    centerLat: 45.0200, centerLng: 78.3750 },
+  { name: "Жастар",          centerLat: 45.0120, centerLng: 78.3800 },
+  { name: "Восточный",       centerLat: 45.0180, centerLng: 78.3900 },
+  { name: "Самал",           centerLat: 45.0100, centerLng: 78.3650 },
+  { name: "Каратал",         centerLat: 45.0250, centerLng: 78.3700 },
+  { name: "Алатау",          centerLat: 45.0150, centerLng: 78.3850 },
+  { name: "Нурлы",           centerLat: 45.0220, centerLng: 78.3600 },
+  { name: "Жетысу",          centerLat: 45.0080, centerLng: 78.3780 },
 ];
 
 const CATEGORIES = {
@@ -144,7 +144,7 @@ function buildDescription(template) {
 const generated = [];
 let id = 1;
 
-// Распределение по районам (Алмалинский — самый нагруженный)
+// Распределение по микрорайонам (Центральный — самый нагруженный)
 const districtWeights = [0.22, 0.16, 0.12, 0.12, 0.12, 0.10, 0.10, 0.06];
 const totalComplaints = 300;
 

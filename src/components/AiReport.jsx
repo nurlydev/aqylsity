@@ -28,7 +28,7 @@ function buildPrompt() {
     .forEach((c) => { highByDistrict[c.district] = (highByDistrict[c.district] || 0) + 1; });
   const topHighDistrict = Object.entries(highByDistrict).sort((a, b) => b[1] - a[1])[0];
 
-  return `Ты старший аналитик акимата города Алматы. Дай чёткий управленческий отчёт по текущей ситуации.
+  return `Ты старший аналитик акимата города Талдыкорган. Дай чёткий управленческий отчёт по текущей ситуации.
 
 ДАННЫЕ НА ${new Date().toLocaleDateString("ru-RU")}:
 • Всего жалоб: ${total}

@@ -1,5 +1,11 @@
 # AqylCity — Smart City Dashboard
 
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
+[![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?logo=leaflet&logoColor=white)](https://leafletjs.com)
+[![Claude AI](https://img.shields.io/badge/AI-Claude%20Haiku-d97706)](https://anthropic.com)
+
 > **Единая платформа управления городом для акимата г. Талдыкорган**  
 > Хакатон aitk · 2026 · Талдыкорган, Казахстан
 
@@ -38,7 +44,7 @@
 
 ### Другие разделы
 - **Жители** — каналы обращений, активность по времени суток
-- **Районы** — сравнение всех 8 районов по нагрузке и критичности
+- **Микрорайоны** — сравнение всех 8 микрорайонов по нагрузке и критичности
 - **Безопасность** — зоны риска, инфраструктура, фильтруемая таблица инцидентов
 
 ---
@@ -73,8 +79,8 @@
 
 ```bash
 # 1. Клонировать
-git clone https://github.com/your-username/aqylcity.git
-cd aqylcity
+git clone https://github.com/nurlydev/aqylsity.git
+cd aqylsity
 
 # 2. Установить зависимости
 npm install
@@ -89,7 +95,7 @@ npm run dev
 
 Открыть: `http://localhost:5173`
 
-**Логин:** `admin` · **Пароль:** `aqyl2026`
+> Без логина и пароля — дашборд открывается сразу.
 
 ---
 
